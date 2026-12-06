@@ -1,0 +1,22 @@
+# Virtual environment
+env/
+
+# Database
+db.sqlite3
+
+# Environment variables
+.env
+
+# Uploaded files
+media/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Mac system files
+.DS_Store
+
+# Coverage reports
+.coverage
+htmlcov/
