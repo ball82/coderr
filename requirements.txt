@@ -2,6 +2,7 @@ asgiref==3.13.0
 coverage==7.18.0
 Django==6.1.4
 django-cors-headers==4.9.0
+django-filter==26.2
 djangorestframework==3.18.3
 flake8==7.5.0
 mccabe==0.7.0
