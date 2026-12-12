@@ -31,17 +31,21 @@ class BaseInfoTests(APITestCase):
             "business_profile_count": 0, "offer_count": 0,
         })
 
+    def create_reviews(self):
+        """Create kevin with three reviews from customers (5, 4 and 4)."""
+        kevin = create_user("kevin", "business")
+        for name, rating in [("andrey", 5), ("maria", 4), ("tom", 4)]:
+            Review.objects.create(
+                business_user=kevin, reviewer=create_user(name, "customer"),
+                rating=rating,
+            )
+        return kevin
+
     def test_counts_and_rounded_average(self):
         """Everyone sees the counts, the average has one decimal place."""
-        kevin = create_user("kevin", "business")
+        kevin = self.create_reviews()
         create_user("anna", "business")
-        andrey = create_user("andrey", "customer")
-        maria = create_user("maria", "customer")
-        tom = create_user("tom", "customer")
         Offer.objects.create(user=kevin, title="Logo Design")
-        Review.objects.create(business_user=kevin, reviewer=andrey, rating=5)
-        Review.objects.create(business_user=kevin, reviewer=maria, rating=4)
-        Review.objects.create(business_user=kevin, reviewer=tom, rating=4)
         response = self.client.get(self.url)
         self.assertEqual(response.data, {
             "review_count": 3, "average_rating": 4.3,
