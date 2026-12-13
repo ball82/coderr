@@ -1,15 +1,12 @@
 from rest_framework.permissions import BasePermission
 
+from orders_app.api.permissions import IsCustomerUser as BaseCustomerUser
 
-class IsCustomerUser(BasePermission):
-    """Only users with a customer profile may pass."""
+
+class IsCustomerUser(BaseCustomerUser):
+    """Only users with a customer profile may write reviews."""
 
     message = "Only customer users can write reviews."
-
-    def has_permission(self, request, view):
-        """Check the profile type of the logged in user."""
-        profile = getattr(request.user, "profile", None)
-        return profile is not None and profile.type == "customer"
 
 
 class IsReviewer(BasePermission):
