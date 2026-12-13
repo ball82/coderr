@@ -25,6 +25,7 @@ class OfferViewSet(viewsets.ModelViewSet):
     ).select_related("user").prefetch_related("details").order_by(
         "-updated_at"
     )
+    serializer_class = OfferSerializer
     pagination_class = OfferPagination
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     filterset_class = OfferFilter

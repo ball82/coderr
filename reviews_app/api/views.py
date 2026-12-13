@@ -13,6 +13,7 @@ class ReviewViewSet(viewsets.ModelViewSet):
     """List, create, update and delete reviews."""
 
     queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
     filter_backends = [DjangoFilterBackend, OrderingFilter]
     filterset_class = ReviewFilter
     ordering_fields = ["updated_at", "rating"]

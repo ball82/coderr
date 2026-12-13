@@ -24,6 +24,7 @@ class OrderViewSet(
     """List, create and update the status of orders."""
 
     queryset = Order.objects.all()
+    serializer_class = OrderSerializer
     http_method_names = ["get", "post", "patch", "options"]
 
     def get_queryset(self):
