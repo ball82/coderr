@@ -172,6 +172,14 @@ class OrderUpdateTests(OrderTestCase):
                                      format="json")
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
+    def test_customer_gets_404_for_unknown_order(self):
+        """A missing order gives 404 for customers too, not 403."""
+        self.client.force_authenticate(self.andrey)
+        url = reverse("order-detail", args=[999])
+        response = self.client.patch(url, {"status": "completed"},
+                                     format="json")
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
     def test_put_is_not_allowed(self):
         """Only PATCH is offered for updates."""
         self.client.force_authenticate(self.kevin)

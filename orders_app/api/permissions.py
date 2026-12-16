@@ -22,10 +22,9 @@ class IsOrderBusinessUser(BasePermission):
 
     message = "Only the business user of this order can update it."
 
-    def has_permission(self, request, view):
-        """Check the profile type of the logged in user."""
-        return has_profile_type(request.user, "business")
-
     def has_object_permission(self, request, view, obj):
-        """Compare the business user of the order with the logged in user."""
-        return obj.business_user == request.user
+        """Check type and owner here, so a missing order gives 404 first."""
+        return (
+            has_profile_type(request.user, "business")
+            and obj.business_user == request.user
+        )
